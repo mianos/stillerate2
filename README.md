@@ -124,6 +124,10 @@ backstop for the boiler.
 
 ## Advisory tuner (Node-RED)
 
+> **Not currently deployed.** The tuner flow was removed from the live
+> Node-RED instance on 2026-11-12. `tuning_flows.json` is still the source and
+> `nodered_flows/test/deploy.py` re-imports it if it is wanted again.
+
 `nodered_flows/tuning_flows.json` is a self-contained flow tab plus a
 `/dashboard/tuning` page on the **Node-RED host**. (`still2.mianos.com` is the
 ESP32's own HTTP server - it answers `/pid` and `/settings` and returns its own

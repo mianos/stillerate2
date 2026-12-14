@@ -1,0 +1,14 @@
+# Target + flash
+CONFIG_IDF_TARGET="esp32c6"
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="4MB"
+
+# Dual-OTA from partitions.csv: two 1984K slots. Without this the generated
+# sdkconfig picked the default single-app table (1 MB factory) and the image,
+# at 1.24 MB, no longer fit -- it failed on 6.0 and 6.1 alike.
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# main.cpp marks a freshly-OTA'd image valid once it is online and rolls it back
+# otherwise; that only happens with the bootloader check enabled.
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y

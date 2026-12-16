@@ -2,9 +2,9 @@
 # Stable build wrapper so the command string never changes (one approval covers all builds).
 set -e
 # No ESP-IDF on the Mac: builds run on esp-builder (~/walocal/AGENTS.md).
-# Prefer the release/6.0 tree there; an explicit IDF_PATH overrides.
+# Prefer the release/6.1 tree there; an explicit IDF_PATH overrides.
 if [ -z "${IDF_PATH:-}" ]; then
-    for c in /home/esp/esp-idf-6.0 "$HOME/esp-idf" "$HOME/.espressif/v6.0.3/esp-idf"; do
+    for c in /home/esp/esp-idf "$HOME/esp-idf"; do
         if [ -f "$c/export.sh" ]; then IDF_PATH=$c; break; fi
     done
 fi

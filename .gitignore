@@ -24,3 +24,4 @@ __pycache__/
 components/pidwrapper/test/host/pid_sim
 components/pidwrapper/test/host/test_pidcontroller
 .claude/
+.defaults.sha
